@@ -1,0 +1,21 @@
+{
+  "example": true,
+  "length_unit": "mm",
+  "pivot": [0, 0, 0],
+  "axis": [0, 0, 1],
+  "gravity_m_s2": [0, -9.80665, 0],
+  "angles_deg": [0, -10, -20, -30, -40, -50, -60, -70, -80, -90],
+  "parts": [
+    {"mass_kg": 0.045, "com": [28, 0, 0]}
+  ],
+  "forces": [
+    {"point": [42, 0, 0], "force_N": [0, -1.4, 0]}
+  ],
+  "motor": {
+    "model": "SCS0009",
+    "voltage_V": 6,
+    "external_ratio": 1,
+    "external_efficiency": 1,
+    "safety_factor": 1.5
+  }
+}
