@@ -1,0 +1,89 @@
+﻿angle_deg,moving_part,static_part,overlap_mm3
+-5,SCS0009,R-Wrist_Interface,323.8
+-5,받침 part2,R-Wrist_Interface,67.2
+-5,SCS0009,R-Hand_Plate,63.1
+-5,받침 part1,R-Wrist_Interface,31.2
+-10,SCS0009,R-Wrist_Interface,594.6
+-10,SCS0009,R-Hand_Plate,385.5
+-10,받침 part2,R-Wrist_Interface,141.8
+-10,받침 part1,R-Wrist_Interface,55.1
+-10,받침 part2,R-Hand_Plate,4.9
+-10,Rotule_Lever,R-Hand_Plate,1.8
+-15,SCS0009,R-Hand_Plate,736.9
+-15,SCS0009,R-Wrist_Interface,729.4
+-15,받침 part2,R-Wrist_Interface,202.5
+-15,Finger_Frame-2,R-Hand_Plate,147.5
+-15,받침 part2,R-Hand_Plate,97.9
+-15,받침 part1,R-Wrist_Interface,73.9
+-15,Rotule_Lever,R-Hand_Plate,1.6
+-20,SCS0009,R-Hand_Plate,752.9
+-20,SCS0009,R-Wrist_Interface,740.5
+-20,Finger_Frame-2,R-Hand_Plate,376.4
+-20,받침 part2,R-Wrist_Interface,225.1
+-20,받침 part2,R-Hand_Plate,164.1
+-20,받침 part1,R-Wrist_Interface,90.2
+-25,SCS0009,R-Wrist_Interface,778.5
+-25,SCS0009,R-Hand_Plate,710.5
+-25,Finger_Frame-2,R-Hand_Plate,419.2
+-25,받침 part2,R-Wrist_Interface,231.4
+-25,받침 part2,R-Hand_Plate,132.4
+-25,받침 part1,R-Wrist_Interface,106.6
+-25,Finger_Frame-2,R-Wrist_Interface,1.5
+-30,SCS0009,R-Wrist_Interface,831.6
+-30,SCS0009,R-Hand_Plate,672.3
+-30,Finger_Frame-2,R-Hand_Plate,421.9
+-30,받침 part2,R-Wrist_Interface,233.4
+-30,받침 part1,R-Wrist_Interface,120.7
+-30,받침 part2,R-Hand_Plate,89.8
+-30,Finger_Frame-2,R-Wrist_Interface,3.2
+-35,SCS0009,R-Wrist_Interface,914.5
+-35,SCS0009,R-Hand_Plate,657.4
+-35,Finger_Frame-2,R-Hand_Plate,440.2
+-35,받침 part2,R-Wrist_Interface,195.8
+-35,받침 part1,R-Wrist_Interface,129.0
+-35,받침 part2,R-Hand_Plate,52.3
+-35,Finger_Frame-2,R-Wrist_Interface,4.3
+-40,SCS0009,R-Wrist_Interface,885.7
+-40,SCS0009,R-Hand_Plate,679.6
+-40,Finger_Frame-2,R-Hand_Plate,360.1
+-40,받침 part1,R-Wrist_Interface,130.6
+-40,받침 part2,R-Wrist_Interface,108.4
+-40,받침 part2,R-Hand_Plate,12.7
+-40,Finger_Frame-2,R-Wrist_Interface,2.2
+-45,SCS0009,R-Hand_Plate,718.4
+-45,SCS0009,R-Wrist_Interface,717.7
+-45,받침 part1,R-Wrist_Interface,126.8
+-45,Finger_Frame-2,R-Hand_Plate,125.9
+-45,받침 part2,R-Wrist_Interface,15.6
+-50,SCS0009,R-Hand_Plate,581.5
+-50,SCS0009,R-Wrist_Interface,505.5
+-50,받침 part1,R-Wrist_Interface,120.4
+-50,Finger_Frame-2,R-Hand_Plate,3.8
+-50,Finger_Frame-1,R-Wrist_Interface,0.6
+-55,SCS0009,R-Wrist_Interface,293.0
+-55,SCS0009,R-Hand_Plate,263.4
+-55,받침 part1,R-Wrist_Interface,109.4
+-55,Rotule_Lever,R-Hand_Plate,2.6
+-55,Finger_Frame-1,R-Wrist_Interface,0.8
+-60,SCS0009,R-Wrist_Interface,138.0
+-60,받침 part1,R-Wrist_Interface,93.4
+-60,SCS0009,R-Hand_Plate,40.9
+-60,Rotule_Lever,R-Hand_Plate,12.1
+-60,Rotule_Ball,R-Hand_Plate,4.4
+-60,Finger_Frame-1,R-Wrist_Interface,0.7
+-60,Custom Servo Horn,R-Hand_Plate,0.5
+-65,받침 part1,R-Wrist_Interface,74.3
+-65,SCS0009,R-Wrist_Interface,42.7
+-65,Rotule_Lever,R-Hand_Plate,18.1
+-65,Rotule_Ball,R-Hand_Plate,6.9
+-65,PH Pan head screw M2x0.40 x 10,R-Hand_Plate,3.0
+-65,Finger_Frame-1,R-Wrist_Interface,0.6
+-70,받침 part1,R-Wrist_Interface,52.5
+-70,Rotule_Lever,R-Hand_Plate,11.2
+-70,SCS0009,R-Wrist_Interface,5.6
+-70,PH Pan head screw M2x0.40 x 10,R-Hand_Plate,2.6
+-70,Rotule_Ball,R-Hand_Plate,1.6
+-75,받침 part1,R-Wrist_Interface,28.4
+-75,Rotule_Lever,R-Hand_Plate,0.8
+-80,받침 part1,R-Wrist_Interface,9.0
+-85,받침 part1,R-Wrist_Interface,0.9

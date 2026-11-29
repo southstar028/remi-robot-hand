@@ -1,0 +1,5 @@
+﻿lift_mm,part,cut_mm3,cut_percent,xmin,xmax,ymin,ymax,zmin,zmax,step_file
+3.0,R-Hand_Plate,1386,4.8,-19.5,1.0,27.5,33.5,17.2,45.1,cut_HandPlate_lift3.step
+3.0,R-Wrist_Interface,1197,4.5,-19.0,23.8,18.0,33.5,7.8,17.2,cut_WristInterface_lift3.step
+10.0,R-Hand_Plate,1473,5.1,-19.5,1.0,21.4,33.5,17.2,51.9,cut_HandPlate_lift10.step
+10.0,R-Wrist_Interface,210,0.8,-10.4,14.3,23.7,33.5,14.8,17.2,cut_WristInterface_lift10.step
