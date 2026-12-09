@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+src/logs/
+src/hand_landmarker.task
+src/fingertip_table.npz
+outputs/
+data/sample/compare_*

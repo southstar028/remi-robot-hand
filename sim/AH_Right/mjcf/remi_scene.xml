@@ -1,0 +1,23 @@
+<!-- Modified by Byeol Nam (2026-11-07) from Pollen Robotics AmazingHand scene.xml (Apache-2.0): removed the IK target (mocap) bodies, changed lighting, skybox and floor colors. robot.xml and all meshes are unmodified upstream files. -->
+<mujoco model="remi_scene">
+    <include file="robot.xml" />
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.35 0.35 0.35" specular="0 0 0" />
+        <global azimuth="160" elevation="-20" offwidth="1280" offheight="1280" />
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.95 0.95 0.95" rgb2="0.75 0.75 0.75" width="512" height="3072" />
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.85 0.85 0.85"
+            rgb2="0.78 0.78 0.78" markrgb="0.6 0.6 0.6" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0" />
+    </asset>
+
+    <worldbody>
+        <light pos="0 0 3.5" dir="0 0 -1" directional="true" castshadow="false" />
+        <light pos="0.6 0 0.4" dir="-1 0 -0.3" directional="true" diffuse="0.3 0.3 0.3" castshadow="false" />
+        <geom name="floor" size="0 0 0.05" pos="0 0 0" type="plane" material="groundplane" />
+    </worldbody>
+    <include file="keyframes.xml" />
+</mujoco>

@@ -1,0 +1,53 @@
+{
+ "source": "Nov 28, 2026 teleoperated demonstrations, successful grasps, objects 1-4",
+ "successful_grasps": 454,
+ "grasps_per_object": {
+  "cup": 117,
+  "bottle": 105,
+  "ball": 117,
+  "cube": 115
+ },
+ "demonstrators": 4,
+ "touch_rule": "raw value > 50 at any time in the last 2 s of the grasp",
+ "contact_rate_percent": {
+  "cup": {
+   "Index": 14.5,
+   "Middle": 46.2,
+   "Ring": 29.1,
+   "Thumb": 30.8
+  },
+  "bottle": {
+   "Index": 67.6,
+   "Middle": 34.3,
+   "Ring": 32.4,
+   "Thumb": 56.2
+  },
+  "ball": {
+   "Index": 4.3,
+   "Middle": 23.9,
+   "Ring": 1.7,
+   "Thumb": 3.4
+  },
+  "cube": {
+   "Index": 26.1,
+   "Middle": 5.2,
+   "Ring": 0.0,
+   "Thumb": 24.3
+  }
+ },
+ "no_sensor_touched_percent": {
+  "cup": 23.1,
+  "bottle": 9.5,
+  "ball": 72.6,
+  "cube": 63.5
+ },
+ "classification": {
+  "method": "nearest object centroid on standardized window means, leave one demonstrator out (4 folds)",
+  "chance_percent": 25.0,
+  "accuracy_percent": {
+   "servo angles only": 37.7,
+   "fingertip force only": 48.2,
+   "both": 50.7
+  }
+ }
+}

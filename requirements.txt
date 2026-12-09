@@ -1,0 +1,15 @@
+# Teleoperation, simulation, retargeting (tested with Python 3.12)
+mediapipe>=0.10.21
+numpy
+mujoco==3.15.0; sys_platform != "darwin" or platform_machine != "x86_64"
+mujoco==3.10.0; sys_platform == "darwin" and platform_machine == "x86_64"
+rustypot==1.11.0      # servo bus (real robot)
+pyserial              # force sensors (real robot)
+Pillow                # comparison videos
+
+# Method C (vendor IK) and the A/B/C comparison
+mink==1.4.0
+quadprog
+
+# Policies: install separately, e.g. in another environment
+#   pip install "lerobot==0.7.0"
