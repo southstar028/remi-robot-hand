@@ -65,7 +65,7 @@ CLOSE_MAX = {"Index": ROBOT_CLOSE, "Middle": ROBOT_CLOSE, "Ring": ROBOT_CLOSE, "
 SMOOTH = 0.35          # 0~1, 작을수록 부드럽지만 늦게 따라옴
 SEND_EVERY = 0.05      # 실물에 명령 보내는 간격(초) = 초당 20번
 COUNTDOWN = 3.0        # O·F 누르고 기억하기까지 기다리는 시간(초)
-HOT_DEG, HOT_SEC = 75.0, 8.0   # 75° 넘게 쥔 누적 시간이 8초면 펴기. 75°까지는 손바닥에 안 눌림(poster_pose.py 기준), 엄지(최대 65°)는 해당 없음
+HOT_DEG, HOT_SEC = 75.0, 8.0   # 75° 넘게 쥔 누적 시간이 8초면 펴기. 75°까지는 손바닥에 안 눌림(실물 자세로 확인), 엄지(최대 65°)는 해당 없음
 MIN_SPAN = {"Index": 60.0, "Middle": 60.0, "Ring": 60.0, "Thumb": 25.0}   # 보정 시 주먹 - 편 손 최소 차이(°)
 
 

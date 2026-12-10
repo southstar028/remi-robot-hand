@@ -11,7 +11,7 @@
   1 컵 · 2 페트병 · 3 공 · 4 큐브 → 스페이스 = 시험 시작 → 사람이 시범 때와 같은 방향으로 건넴 → 2초 버티면 Y, 못 쥐면 N
   시험 중 스페이스 = 중단(안 셈) · Q / Esc = 손 천천히 펴고 끝
 결과:
-  --eval-csv (기본 = 최종발표 폴더 policy_eval.csv, make_final_figs.py 가 읽음): 시험 한 번 = 한 줄
+  --eval-csv (기본 = src/logs/policy_eval.csv): 시험 한 번 = 한 줄
      policy, object, success(1 성공 · 0 실패 · 빈칸 센서 오류), result, trial, time, duration_s, policy_path, note
   src/logs/policy_<이름>_<날짜>.csv: 0.1초마다 정책 출력 · 보낸 각도 · 서보 각도 · 힘센서
 
@@ -293,9 +293,9 @@ def main():
                  + [f"sent_{s}" for s in range(1, 9)] + [f"pos_{s}" for s in range(1, 9)]
                  + [f"fsr_raw_{f}" for f in FINGERS] + [f"fsr_{f}" for f in FINGERS])
     eval_path = Path(a.eval_csv)
-    no_eval = (bool(a.auto) or a.dry) and eval_path == DEFAULT_EVAL   # 자동 시험·--dry 연습은 발표용 파일에 안 씀 (다른 파일을 주면 씀, 11/30)
+    no_eval = (bool(a.auto) or a.dry) and eval_path == DEFAULT_EVAL   # 자동 시험·--dry 연습은 기본 기록 파일에 안 씀 (다른 파일을 주면 씀, 11/30)
     if no_eval:
-        print("연습(--dry 또는 --auto)이라 Y/N 결과는 발표용 policy_eval.csv 에 안 남겨요")
+        print("연습(--dry 또는 --auto)이라 Y/N 결과는 기본 policy_eval.csv 에 안 남겨요")
     if not no_eval:
         eval_path.parent.mkdir(parents=True, exist_ok=True)
         if not eval_path.exists():

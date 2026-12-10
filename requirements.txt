@@ -12,4 +12,4 @@ mink==1.4.0
 quadprog
 
 # Policies: install separately, e.g. in another environment
-#   pip install "lerobot==0.7.0"
+#   pip install "lerobot[dataset,training,diffusion]==0.7.0"

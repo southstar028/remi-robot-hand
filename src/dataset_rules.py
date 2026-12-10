@@ -1,7 +1,7 @@
 """11/28 데이터셋 규칙을 한 곳에 (11/28)
 
 누가 조종했나(logs/who_1128.txt), 뺄 잡기(logs/exclude_1128.txt), 학습/테스트 나누기를 여기서만 정한다.
-변환기(dataset_to_lerobot.py), 오프라인 평가(policy_eval_offline.py), 발표 그림(make_final_figs.py)이 모두 이걸 불러서
+변환기(dataset_to_lerobot.py), 오프라인 평가(policy_eval_offline.py)가 모두 이걸 불러서
 같은 잡기를 같은 사람으로 센다.
 
 who_1128.txt 한 줄:   demo_1128_173000  op1  1바퀴 ...      (세 번째 칸이 "연습"이면 파일 전체를 안 씀)

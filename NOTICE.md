@@ -18,13 +18,17 @@ The robot hand is the [AmazingHand](https://github.com/pollen-robotics/AmazingHa
 | Library | Used for | License |
 |---|---|---|
 | [MediaPipe](https://github.com/google-ai-edge/mediapipe) Hand Landmarker | Hand tracking (model file downloaded separately) | Apache-2.0 |
+| [NumPy](https://numpy.org) | Numerical work throughout | BSD-3-Clause |
+| [OpenCV](https://opencv.org) | Camera input, video and on-screen views (installed with MediaPipe as opencv-contrib-python) | Apache-2.0 |
+| [Pillow](https://python-pillow.org) | Comparison videos and figures | MIT-CMU |
+| [pySerial](https://github.com/pyserial/pyserial) | Force sensor board | BSD-3-Clause |
 | [MuJoCo](https://github.com/google-deepmind/mujoco) | Simulated hand | Apache-2.0 |
 | [mink](https://github.com/kevinzakka/mink) | IK step in method C | Apache-2.0 |
 | [quadprog](https://github.com/quadprog/quadprog) | QP solver used by mink in method C (installed separately, not included here) | GPL-2.0-or-later |
 | [LeRobot](https://github.com/huggingface/lerobot) | Dataset format, ACT and Diffusion Policy training | Apache-2.0 |
 | [rustypot](https://github.com/pollen-robotics/rustypot) | Feetech servo bus | Apache-2.0 |
 | [CadQuery](https://github.com/CadQuery/cadquery) | Thumb base CAD scripts in `sim/design/` (installed separately) | Apache-2.0 |
-| [Matplotlib](https://matplotlib.org), [SciPy](https://scipy.org) | Figures and calculations in `sim/design/` | Matplotlib license (PSF-based), BSD-3-Clause |
+| [Matplotlib](https://matplotlib.org), [SciPy](https://scipy.org) | Figures in the retargeting comparison and offline evaluation, figures and calculations in `sim/design/` | Matplotlib license (PSF-based), BSD-3-Clause |
 | [pywin32](https://github.com/mhammond/pywin32) | SolidWorks automation scripts `sim/design/sw_*.py` (Windows only) | PSF-2.0 |
 
 The One Euro filter in `src/teleop.py` follows Casiez, Roussel and Vogel, "1€ Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems", CHI 2012.

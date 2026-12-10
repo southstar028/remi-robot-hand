@@ -9,6 +9,8 @@ The hand is the [AmazingHand](https://github.com/pollen-robotics/AmazingHand) by
 
 ## Servo bring-up (`bringup/`)
 
+Bring-up steps, in order:
+
 | Step | File | What it does |
 |---|---|---|
 | 0 | `xiao_passthrough/xiao_passthrough.ino` | Flash the XIAO as a USB-to-UART passthrough (board XIAO_ESP32C3, USB CDC On Boot enabled) |
@@ -18,10 +20,15 @@ The hand is the [AmazingHand](https://github.com/pollen-robotics/AmazingHand) by
 | 4 | `center_servos.py 1 2` | Hold the servos at neutral while the horns are mounted |
 | 5 | `wiggle_test.py Index [deg]` | Gently bend one finger (default ±25°) |
 | 6 | `fine_tune.py Index` | Interactive zero-offset tuning for one finger |
-| | `pose.py Index 30` | Hold one finger at a bend angle |
-| | `grasp.py 70 5` | Close all four fingers, hold, open |
-| | `identify.py ID` | Wiggle one servo by ±10° to find where it is |
-| | `xiao_standalone_id/` | Fallback: scan, set IDs and center from the XIAO alone (serial monitor) |
+
+Other tools:
+
+| File | What it does |
+|---|---|
+| `pose.py Index 30` | Hold one finger at a bend angle |
+| `grasp.py 70 5` | Close all four fingers, hold, open |
+| `identify.py ID` | Wiggle one servo by ±10° to find where it is |
+| `xiao_standalone_id/` | Fallback: scan, set IDs and center from the XIAO alone (serial monitor) |
 
 Power: the servos are rated 4.0 to 7.4 V (5 V 3 A adapter, measured 4.9 V). Unplug the adapter before plugging or unplugging servos, and never power the servos from USB.
 
@@ -30,7 +37,7 @@ Power: the servos are rated 4.0 to 7.4 V (5 V 3 A adapter, measured 4.9 V). Unpl
 - **Reversed IDs, then a missing washer.** After the first ID assignment every finger's two servos were registered the opposite way round from the assembly manual, so I swapped them in software. The next day we found a washer left out of the final finger assembly. The fingers were reassembled, the IDs reassigned in the manual's order and the zero offsets tuned again from scratch.
 - **Horn screws.** One thumb servo horn kept coming off. The cause was mechanical: the center screw had never been fitted on any of the eight horns. After replacing two horns and screwing all eight down, the thumb was re-zeroed and stayed calibrated, and the software workarounds I had started on were dropped.
 - **A sagging thumb that the data did not show.** During a recording session the thumb slowly drooped while the servo readings stayed normal; only the video showed it. A ball-joint nut on a thumb linkage had worked loose. Re-centered with `center_servos.py`, refitted, checked with `wiggle_test.py`.
-- **Broken joints.** The joint at the base of the thumb broke, then the 3D-printed gimbal of the index finger on the same axis, and late in the experiments a middle finger axis. The likely cause: an object resting on the thumb base blocks the finger while the retargeting keeps commanding it to bend, so the same load repeats. The parts were reprinted and replaced, and the safety layer in `src/finger_guard.py` was added so the software stops pushing a finger that is blocked.
+- **Broken joints.** The joint at the base of the thumb broke, then the 3D-printed gimbal of the index finger on the same axis, and late in the experiments a middle finger axis. The likely cause: an object resting on the thumb base blocks the finger while the retargeting keeps commanding it to bend, so the same load repeats. The parts were reprinted and replaced, and the finger guard in `src/finger_guard.py` was added: when a servo stalls, it caps the command a few degrees past the finger's measured position, so a blocked finger is not driven further.
 
 ## Force sensors (`fsr/`)
 

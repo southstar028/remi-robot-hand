@@ -35,7 +35,6 @@ B안은 로봇 손끝이 "어디에 가야 하는지"를 먼저 정하고, 거�
       (초당 10번, 같은 줄 = 같은 순간: 로봇 카메라 사진 · 서보 실제 각도 · 보낸 각도 · 힘센서)
   1~6 = 물체 번호 (1 컵 · 2 페트병 · 3 공 · 4 큐브 · 5 텀블러 · 6 야구공, 한 번 누르면 바꿀 때까지 유지)
   스페이스 = 잡기 시작 → Y = 성공하고 끝 / N = 실패하고 끝 (스페이스로 끝낸 뒤 Y/N 도 됨, 끝난 뒤 다시 누르면 표시 고침)
-  자세한 실험 방법: docs/experiment/grasp-demo.md
   학습용으로 바꾸기: python src/dataset_to_lerobot.py src/logs/demo_*.csv
 
 계산 순서 (B안):
@@ -1167,7 +1166,7 @@ def main():
     ap.add_argument("--cam", type=int, default=0)
     ap.add_argument("--port", default=None)
     ap.add_argument("--image", nargs="+", help="사진으로 결과만 출력")
-    ap.add_argument("--mirrored", action="store_true", help="--image 사진이 거울 모드로 저장된 것 (capture_hand21.py 사진)")
+    ap.add_argument("--mirrored", action="store_true", help="--image 사진이 거울 모드로 저장된 것")
     ap.add_argument("--open", default=None, help="--image 와 함께: O 보정에 쓸 편 손 사진")
     ap.add_argument("--with-c", action="store_true",
                     help="M 키로 C안(제작사 공식 방식)도 보내기 — 원본 그대로: 각도 제한·과열 방지·속도 제한 없음 (mink 필요)")

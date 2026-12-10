@@ -1,7 +1,5 @@
 # REMI: teaching an open-source robot hand to copy your hand, then to grasp on its own
 
-> **한국어 요약** · 웹캠 한 대로 사람 손을 보고 로봇 손을 원격조작하고(리타게팅), 그렇게 모은 시범으로 모방학습(ACT, Diffusion Policy)을 해서 사람이 건네주는 물건을 로봇 손이 혼자 쥐게 만든 프로젝트입니다. 이화여대 융합캡스톤디자인Ⅱ(2026년 2학기) 6명 팀 프로젝트이고, 저는 팀장으로 부품과 예산, 첫 구동, 리타게팅, 안전장치, 실험, 모방학습까지 하드웨어부터 소프트웨어까지 이끌었습니다. 로봇 손은 오픈소스 AmazingHand(Pollen Robotics) 설계를 팀이 조립하고 세팅한 것입니다. 이 레포에는 제가 만든 코드와 함께, 팀원들의 동의를 받아 설계팀의 엄지 받침 회전 설계(`sim/design/`)와 팀원의 리타게팅 혼합안(`src/retarget_hybrid.py`)도 담았습니다. 누가 무엇을 했는지는 맨 아래 "Team and credits"에 있습니다.
-
 <table>
 <tr>
 <td width="40%"><img src="media/teleop.gif" alt="Webcam teleoperation of the robot hand"></td>
@@ -14,7 +12,11 @@
 </table>
 
 **Capstone design project, Ewha Womans University, Fall 2026 (6-person team, I was the team lead and proposer).**
-The robot hand is the open-source [AmazingHand](https://github.com/pollen-robotics/AmazingHand) by Pollen Robotics (4 fingers, 8 hobby servos), which our team assembled and set up. This repository contains the software I built for the project, together with my teammates' thumb base redesign in CAD and simulation ([`sim/design/`](sim/design/)) and a hybrid retargeting prototype (`src/retarget_hybrid.py`), shared with their permission. See [Team and credits](#team-and-credits).
+The robot hand is the open-source [AmazingHand](https://github.com/pollen-robotics/AmazingHand) by Pollen Robotics (4 fingers, 8 hobby servos), which our team assembled and set up. This repository contains the software I built for the project, together with my teammates' thumb base redesign in CAD and simulation ([`sim/design/`](sim/design/)) and a hybrid retargeting prototype (`src/retarget_hybrid.py`), shared with their permission. See [Team and credits](#team-and-credits). I led the system integration: from the first servo bring-up to running the learned policies on the real hand, I built the teleoperation (its pinch detection adapted from Heeun Jung's prototype), safety, data collection and imitation learning software in this repository.
+
+**Why a low-cost setup.** The motivation is a care setting where staff could teach a robot hand simple motions on site, without programming or motion-capture equipment. The operator's input is one laptop webcam (the robot camera is a phone); the hand is an open-source kit of about KRW 270,000 (roughly USD 190); training ran on a cloud GPU rented by the hour (USD 2.70/h), and the policies run on the laptop CPU. When 3D-printed parts broke, they were reprinted and replaced within days. Whether care staff can actually use the system was not tested.
+
+> **한국어 요약**: 돌봄 현장에서 비싼 장비나 프로그래밍 없이 로봇 손에 손동작을 가르치는 저비용 기반기술을 목표로 한 프로젝트입니다(돌봄 현장에서 직접 써 보는 시험은 하지 않았습니다). 웹캠 한 대로 사람 손을 인식해 로봇 손 관절 명령으로 바꾸고(리타게팅) 원격조작해 시범을 모은 뒤, 그 시범으로 모방학습(ACT, Diffusion Policy)을 해서 사람이 건네는 물건을 로봇 손이 혼자 쥐게 했습니다. 이화여대 융합캡스톤디자인Ⅱ(2026년 2학기) 6명 팀 프로젝트이고, 저는 팀장으로 부품과 예산, 첫 구동, 리타게팅, 안전장치, 실험, 모방학습까지 하드웨어부터 소프트웨어까지 이끌었습니다. 로봇 손은 오픈소스 AmazingHand(Pollen Robotics) 설계를 팀이 조립하고 세팅한 것입니다. 이 레포에는 제가 만든 코드와 함께, 팀원들의 동의를 받아 설계팀의 엄지 받침 회전 설계(`sim/design/`)와 팀원의 리타게팅 혼합안(`src/retarget_hybrid.py`)도 담았습니다. 누가 무엇을 했는지는 맨 아래 "Team and credits"에 있습니다.
 
 ## What it does
 
@@ -31,7 +33,7 @@ The robot hand is the open-source [AmazingHand](https://github.com/pollen-roboti
 ```
 
 1. **Teleoperation.** A webcam tracks the operator's hand (MediaPipe, 21 landmarks). A retargeting step turns the human hand pose into 8 servo angles, a safety layer limits speed and detects stalled fingers, and the angles go to the servos over a serial bus.
-2. **Demonstrations.** While teleoperating, a phone camera mounted next to the robot records what the robot sees, together with the servo angles and four fingertip force sensors, 10 times per second. A key press marks each grasp attempt and whether it held.
+2. **Demonstrations.** While teleoperating, the program records the image from a phone camera mounted next to the robot, the servo angles and the four fingertip force readings, 10 times per second. A key press marks each grasp attempt and whether it held.
 3. **Imitation learning.** The demonstrations are converted to a [LeRobot](https://github.com/huggingface/lerobot) dataset and used to train ACT and Diffusion Policy, with and without the force sensors. The trained policy runs on the laptop CPU and grasps objects that a person hands to the robot.
 
 ## Results
@@ -41,8 +43,8 @@ The grasp and force numbers come from the final experiments on the real hand (No
 | What | Result | Notes |
 |---|---|---|
 | Teleoperated grasps (demonstrations) | **454 / 512 held (88.7%)** | 4 operators, 4 objects (cup, plastic bottle, ball, cube). A grasp counts when the object stays in the hand 2 s after the person lets go. 525 grasps were logged; the 13 without a recorded outcome are not counted. The ball was hardest (117 / 164). Average successful demonstration: 6.6 s. |
-| Autonomous grasps on the real robot | **237 / 243 counted trials held (97.5%)** | ACT 79 / 81, ACT + force 40 / 40, Diffusion 77 / 81, Diffusion + force 41 / 41. All 6 failures were the ball. The force-input models had about half as many trials, so I do not judge the effect of the force sensors or rank the models. Counting every logged trial: 283 / 297 (95.3%), see below. |
-| Fingertip force (demonstrations) | **48.2% from force vs 37.7% from servo angles** | Guessing which object is held from the 2 s holding window of the 454 successful demonstrations, tested on one held-out demonstrator at a time (nearest mean pattern; chance 25%, force and angles together 50.7%). On this data, force told the objects apart better than servo angles. For the ball, no fingertip sensor registered contact in 73% of the successful grasps. The sensors were placed where the bottle touches, so the ball was probably held on parts of the fingers without a sensor (not checked). Code and output in [`analysis/`](analysis/). |
+| Autonomous grasps on the real robot | **237 / 243 counted trials held (97.5%)**<br>283 / 297 with every logged trial (95.3%) | ACT 79 / 81, ACT + force 40 / 40, Diffusion 77 / 81, Diffusion + force 41 / 41. All 6 failures were the ball. The force-input models had about half as many trials, so I do not judge the effect of the force sensors or rank the models. Which trials are counted: see below. |
+| Fingertip force (demonstrations) | **Object classification: 48.2% from force vs 37.7% from servo angles** | Guessing which object is held from the 2 s holding window of the 454 successful demonstrations, tested on one held-out demonstrator at a time (nearest mean pattern; chance 25%, force and angles together 50.7%). On this data, force told the objects apart better than servo angles. For the ball, no fingertip sensor registered contact in 73% of the successful grasps. The sensors were placed where the bottle touches, so the ball was probably held on parts of the fingers without a sensor (not checked). Code and output in [`analysis/`](analysis/). |
 | Pinch retargeting (simulation) | **Target gap 15 mm: B 16 mm, A and C 38 mm** | Robot thumb-to-index gap in the MuJoCo model while the human pinches (thumb and index tips within 25 mm, middle and ring fingers open), on two recordings of one person's hand (Nov 13, 169 s, 11 pinch frames). On the sample recording in this repository (Dec 1, 164 s, 131 pinch frames, newer version of B, see below) the same measure gives B 15.8 mm, A 105.8 mm and C 47.4 mm. |
 | Webcam-to-robot latency | **0.30 s** (median of 8) | Measured from a 30 fps video, so about ±0.03 s. The target was 0.2 s; not met. |
 
@@ -53,6 +55,8 @@ Which trials are counted: an evaluator recorded each trial with a Y/N key. 297 t
 ## Retargeting: three ways to map a human hand to a robot hand
 
 <img src="media/retargeting_abc.gif" alt="Same recording fed to retargeting methods A, B and C in MuJoCo">
+
+The robot has four fingers, so they follow the human thumb, index, middle and ring fingers; the little finger is not followed (its base point is used only to find the palm orientation and to check that the palm is in view). Whether following the little finger instead of the ring finger would help wrapping grasps such as the ball was not tested.
 
 The AmazingHand has different finger lengths and a differently placed thumb than a human hand, so copying the joint angles puts the robot fingertips somewhere other than the human fingertips. I compared three methods on the same recording, in a MuJoCo model of the hand so that the robot's safety limits do not hide the differences:
 
@@ -77,7 +81,11 @@ python src/compare_video_sim.py data/sample/teleop_1201_003504.csv --start 0 --e
 
 ## Safety layer
 
-Methods A and B go through the same output stage before the servos: a finger that leaves the camera view holds its last angle, the hand eases back over 0.5 s when it reappears, no servo moves faster than 400°/s, and a finger held past 75° for a total of 8 s opens up to keep the servo from overheating.
+Methods A and B go through the same output stage before the servos:
+
+- a finger that leaves the camera view holds its last angle, and eases back over 0.5 s when it reappears;
+- no servo moves faster than 400°/s;
+- a finger held past 75° for a total of 8 s opens up to keep the servo from overheating.
 
 The 3D-printed gimbal at the base of the thumb broke during testing, and later the index finger's gimbal broke on the same axis. So I added a guard for all four fingers on top of that (`src/finger_guard.py`, tested without a robot by `src/check_finger_guard.py`). It was on for all demonstrations:
 
@@ -88,9 +96,11 @@ The 3D-printed gimbal at the base of the thumb broke during testing, and later t
 
 The defaults are deliberately slow and gentle: keeping the hand intact mattered more than speed. Method C is the exception: for the comparison it can be sent to the real hand exactly as computed (`teleop.py --with-c`), without any of these limits and without clipping to the joint range, so that the vendor method is seen unchanged. I ran C on the real hand this way for 74 s (Nov 13); in 24% of those frames its computed angles were outside the joint range.
 
+> **Warning.** `--with-c` sends Method C's raw angles to the real hand with no speed limits, stall guard or joint-range clipping, and it can damage the hand. Use the simulation for routine comparisons.
+
 ## Thumb base redesign (design team)
 
-The AmazingHand thumb is fixed to the palm, so it can only pinch with the index finger (in the model the thumb tip stays 38.7 mm from the middle fingertip and 72.0 mm from the ring fingertip). The design team added a rotating joint under the thumb, driven by a servo through a 1:40 worm gear, and checked it in CAD and simulation: turning the base by about −10°, −40° and −60° brings the thumb tip within 0.6 mm of the index, middle and ring fingertips, and through the worm gear the same kind of servo as in the fingers needs 38% to 81% of its rated torque (for an assumed friction range). This was not built on the real hand. Details, figures and code in [`sim/design/`](sim/design/).
+The AmazingHand thumb is fixed to the palm, so it can only pinch with the index finger (in the model the thumb tip stays 38.7 mm from the middle fingertip and 72.0 mm from the ring fingertip). The design team added a rotating joint under the thumb, driven by a servo through a 1:40 worm gear, and evaluated it in CAD and simulation only. In the MuJoCo model with the CAD parts, turning the base to about −10°, −40° and −60° brings the thumb tip within 0.6 mm of the index, middle and ring fingertips (fingertip points in the model), and through the worm gear the same kind of servo as in the fingers needs 38% to 81% of its rated torque (for an assumed friction range). An overlap with the original palm plate remains near −35°, and the base was not built on the real hand. Details, figures and code in [`sim/design/`](sim/design/).
 
 ## Hardware
 
@@ -129,11 +139,12 @@ Most code comments are in Korean. The dataset and trained models are not publish
 
 ## Try it without a robot
 
-Python 3.12 is what I used.
+Everything below runs without the robot hand, using the keyboard, your webcam or the included sample recording. The demonstration dataset and trained policies are not published, so training and the robot experiments cannot be rerun from this repository alone. Python 3.12 is what I used.
 
 ```bash
 pip install -r requirements.txt
-curl -L -o src/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+curl -L -o src/hand_landmarker.task \
+  https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
 
 python src/remi_sim.py                  # move the simulated hand with the keyboard
 python src/teleop.py --sim              # your webcam drives the simulated hand
@@ -141,7 +152,7 @@ python src/compare_retargeting.py data/sample/teleop_1201_003504.csv           #
 python src/compare_video_sim.py data/sample/teleop_1201_003504.csv --start 11 --end 21 --en   # A vs B vs C video
 ```
 
-`teleop.py --robot` drives the real hand (servo port from the `REMI_PORT` environment variable). The policy scripts need `lerobot==0.7.0`.
+`teleop.py --robot` drives the real hand (servo port from the `REMI_PORT` environment variable). The policy scripts need `lerobot[dataset,training,diffusion]==0.7.0`, and `policy_run.py` also needs a GUI build of `opencv-python` (see the top of the file).
 
 ## Team and credits
 
