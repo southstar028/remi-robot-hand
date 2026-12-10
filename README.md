@@ -1,6 +1,6 @@
 # REMI: teaching an open-source robot hand to copy your hand, then to grasp on its own
 
-> **한국어 요약** · 웹캠 한 대로 사람 손을 보고 로봇 손을 원격조작하고(리타게팅), 그렇게 모은 시범으로 모방학습(ACT, Diffusion Policy)을 해서 사람이 건네주는 물건을 로봇 손이 혼자 쥐게 만든 프로젝트입니다. 이화여대 융합캡스톤디자인Ⅱ(2026년 2학기) 6명 팀 프로젝트이고, 저는 팀장으로 부품과 예산, 첫 구동, 리타게팅, 안전장치, 실험, 모방학습까지 하드웨어부터 소프트웨어까지 이끌었습니다. 로봇 손은 오픈소스 AmazingHand(Pollen Robotics) 설계를 팀이 조립하고 세팅한 것입니다. 팀 레포는 비공개이고, 이 레포에는 제가 만든 코드만 골라 담았습니다.
+> **한국어 요약** · 웹캠 한 대로 사람 손을 보고 로봇 손을 원격조작하고(리타게팅), 그렇게 모은 시범으로 모방학습(ACT, Diffusion Policy)을 해서 사람이 건네주는 물건을 로봇 손이 혼자 쥐게 만든 프로젝트입니다. 이화여대 융합캡스톤디자인Ⅱ(2026년 2학기) 6명 팀 프로젝트이고, 저는 팀장으로 부품과 예산, 첫 구동, 리타게팅, 안전장치, 실험, 모방학습까지 하드웨어부터 소프트웨어까지 이끌었습니다. 로봇 손은 오픈소스 AmazingHand(Pollen Robotics) 설계를 팀이 조립하고 세팅한 것입니다. 이 레포에는 제가 만든 코드와 함께, 팀원들의 동의를 받아 설계팀의 엄지 받침 회전 설계(`sim/design/`)와 팀원의 리타게팅 혼합안(`src/retarget_hybrid.py`)도 담았습니다. 누가 무엇을 했는지는 맨 아래 "Team and credits"에 있습니다.
 
 <table>
 <tr>
@@ -14,7 +14,7 @@
 </table>
 
 **Capstone design project, Ewha Womans University, Fall 2026 (6-person team, I was the team lead and proposer).**
-The robot hand is the open-source [AmazingHand](https://github.com/pollen-robotics/AmazingHand) by Pollen Robotics (4 fingers, 8 hobby servos), which our team assembled and set up. The team repository is private; this repository contains the software I built for the project.
+The robot hand is the open-source [AmazingHand](https://github.com/pollen-robotics/AmazingHand) by Pollen Robotics (4 fingers, 8 hobby servos), which our team assembled and set up. This repository contains the software I built for the project, together with my teammates' thumb base redesign in CAD and simulation ([`sim/design/`](sim/design/)) and a hybrid retargeting prototype (`src/retarget_hybrid.py`), shared with their permission. See [Team and credits](#team-and-credits).
 
 ## What it does
 
@@ -64,7 +64,7 @@ The AmazingHand has different finger lengths and a differently placed thumb than
 
 All three follow open hand, fist, finger spreading and rock-paper-scissors. They differ when the thumb and index finger should touch: B brings the robot fingertip gap close to the 15 mm target, while A and C leave it much wider (see Results). C also takes the longest to compute, and on the Nov 13 recordings 12% of its frames had a computed bend angle outside the joint range (−30° to 90°) before clipping. These are simulation measures: the simulated hand has no collision shapes, so fingers can overlap on screen, and I did not compare on the real hand whether the fingertips touch.
 
-**Pinch mode in B.** A pinch amount rises from 0 to 1 as the human thumb and index tips come from half a palm length to a quarter of a palm length apart. Above 0.6 the pinch mode turns on, below 0.3 it turns off, and the switch is blended over 0.25 s. In pinch mode, thumb and index angles are chosen together so that the robot fingertip gap approaches 15 mm. The pinch detection and switching come from a teammate's pull request (see Credits).
+**Pinch mode in B.** A pinch amount rises from 0 to 1 as the human thumb and index tips come from half a palm length to a quarter of a palm length apart. Above 0.6 the pinch mode turns on, below 0.3 it turns off, and the switch is blended over 0.25 s. In pinch mode, thumb and index angles are chosen together so that the robot fingertip gap approaches 15 mm. The pinch detection and switching come from Heeun Jung's hybrid prototype (`src/retarget_hybrid.py`, see [Team and credits](#team-and-credits)).
 
 **Two versions of B.** The Nov 13 numbers in Results come from the first version of B, which chooses only how far each finger bends. From Nov 20, B also chooses the sideways spread of the index, middle and ring fingers (±20°) from the same fingertip table, and the robot thumb follows the sideways angle of the human thumb. All demonstrations, the sample recording and the video above use this newer version (`--no-abd` turns it off).
 
@@ -87,6 +87,10 @@ The 3D-printed gimbal at the base of the thumb broke during testing, and later t
 - **Temperature:** the thumb servo temperature is logged and warns at 50 °C.
 
 The defaults are deliberately slow and gentle: keeping the hand intact mattered more than speed. Method C is the exception: for the comparison it can be sent to the real hand exactly as computed (`teleop.py --with-c`), without any of these limits and without clipping to the joint range, so that the vendor method is seen unchanged. I ran C on the real hand this way for 74 s (Nov 13); in 24% of those frames its computed angles were outside the joint range.
+
+## Thumb base redesign (design team)
+
+The AmazingHand thumb is fixed to the palm, so it can only pinch with the index finger (in the model the thumb tip stays 38.7 mm from the middle fingertip and 72.0 mm from the ring fingertip). The design team added a rotating joint under the thumb, driven by a servo through a 1:40 worm gear, and checked it in CAD and simulation: turning the base by about −10°, −40° and −60° brings the thumb tip within 0.6 mm of the index, middle and ring fingertips, and through the worm gear the same kind of servo as in the fingers needs 38% to 81% of its rated torque (for an assumed friction range). This was not built on the real hand. Details, figures and code in [`sim/design/`](sim/design/).
 
 ## Hardware
 
@@ -113,6 +117,8 @@ Bring-up notes, including what went wrong on the way (reversed servo IDs, a miss
 | `src/demo_recorder.py`, `src/demo_fix_labels.py` | Demonstration recording (robot camera, servo angles, force) and label clean-up |
 | `src/dataset_rules.py`, `src/dataset_to_lerobot.py` | Dataset rules (exclusions, train/test split, force-sensor filtering) and conversion to LeRobot format |
 | `src/policy_train.py`, `src/policy_eval_offline.py`, `src/policy_run.py`, `src/policy_monitor_panel.py` | Training, offline evaluation, running a policy on the real hand, and an on-screen monitor |
+| `src/retarget_hybrid.py` | Heeun Jung's hybrid retargeting prototype, simulation only: bending from joint angles, spreading and the thumb-index pinch from fingertip positions |
+| `sim/design/` | The design team's thumb base redesign: CAD, simulation, motor torque and grasp simulation ([README](sim/design/README.md)) |
 | `hardware/bringup/` | Servo bring-up tools (scan, set IDs, center, fine-tune offsets) and the XIAO firmware |
 | `hardware/fsr/` | Force sensor firmware |
 | `sim/AH_Right/` | AmazingHand MuJoCo model from Pollen Robotics (Apache-2.0) |
@@ -137,15 +143,23 @@ python src/compare_video_sim.py data/sample/teleop_1201_003504.csv --start 11 --
 
 `teleop.py --robot` drives the real hand (servo port from the `REMI_PORT` environment variable). The policy scripts need `lerobot==0.7.0`.
 
-## My part and credits
+## Team and credits
 
-I proposed the project, led the six-person team and built the software in this repository: hand tracking and retargeting, the teleoperation program, the safety layer, servo bring-up tools, force sensor firmware, the demonstration and dataset pipeline, training and evaluation, and running the policies on the hand. I also ran the bring-up and the robot experiments.
+I proposed the project, led the six-person team and built the software in this repository outside `sim/design/` and `src/retarget_hybrid.py`: hand tracking and retargeting, the teleoperation program, the safety layer, servo bring-up tools, force sensor firmware, the demonstration and dataset pipeline, training and evaluation, and running the policies on the hand. I also ran the bring-up and the robot experiments.
 
-- **Team:** four team members, including me, collected the demonstrations by teleoperating the hand. Three teammates worked on a redesigned thumb base in CAD and simulation; that work is not in this repository. The name REMI (Retargeting + Mimic) was a teammate's idea.
-- **Pinch detection:** the way `teleop.py` decides when the human is pinching (pinch amount, on/off thresholds, 0.25 s blending, One Euro filter) comes from a teammate's pull request in the team repository, a separate hybrid prototype (joint angles for bending, fingertip positions for spreading, and a pinch that fits the thumb and index fingertips to a target distance).
-- **AmazingHand** by [Pollen Robotics](https://github.com/pollen-robotics/AmazingHand): mechanical design [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), software and MuJoCo model [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0). The MuJoCo model is used unmodified except for one scene file. Method C re-implements their webcam demo.
+| Team member | Part in this repository and its experiments |
+|---|---|
+| Byeol Nam ([@southstar028](https://github.com/southstar028)) | Team lead and proposer. The software and experiments described in the paragraph above; demonstrations |
+| Seoyeon Lee ([@ysy1213-ysy](https://github.com/ysy1213-ysy)) | Design team. Rotating thumb base: CAD, simulation, motor torque and grasp simulation (`sim/design/`). Named the hand REMI (Retargeting + Mimic) |
+| Seohyun Jung ([@seohyun113](https://github.com/seohyun113)) | Design team. Baseline fingertip gap check and torque comparison tool (`sim/design/`); demonstrations |
+| Juhyeon Jeong | Design team; demonstrations |
+| Dakyoung Jeong | Demonstrations |
+| Heeun Jung ([@gisele12206](https://github.com/gisele12206)) | Hybrid retargeting prototype (`src/retarget_hybrid.py`, first version Nov 13) |
+
+- **Pinch detection:** the way `teleop.py` decides when the human is pinching (pinch amount, on/off thresholds, 0.25 s blending, One Euro filter) comes from Heeun Jung's hybrid prototype (first version Nov 13; I added its pinch detection to B the same day), which uses joint angles for bending, fingertip positions for spreading, and a pinch that fits the thumb and index fingertips to a target distance.
+- **AmazingHand** by [Pollen Robotics](https://github.com/pollen-robotics/AmazingHand): mechanical design [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), software and MuJoCo model [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0). The MuJoCo model is used unmodified except for one scene file; the thumb base models in `sim/design/models/` are generated from it with the new joint and parts added. Method C re-implements their webcam demo.
 - **Libraries:** MediaPipe, MuJoCo, mink, LeRobot (ACT, Diffusion Policy), rustypot. See [`NOTICE.md`](NOTICE.md).
 
 ## License
 
-My code: MIT (see [`LICENSE`](LICENSE)). The `sim/AH_Right` model keeps Pollen Robotics' licenses (Apache-2.0 for the model files, CC BY 4.0 for the meshes from the mechanical design); details in [`NOTICE.md`](NOTICE.md).
+The code in this repository, mine and my teammates': MIT (see [`LICENSE`](LICENSE)). The `sim/AH_Right` model and the thumb base models generated from it (`sim/design/models/`) keep Pollen Robotics' licenses (Apache-2.0 for the model files, CC BY 4.0 for the meshes from the mechanical design); details in [`NOTICE.md`](NOTICE.md).

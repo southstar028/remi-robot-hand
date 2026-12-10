@@ -3,7 +3,7 @@
   python sim/design/thumb_gap.py                 원본 모델로 계산 → results/thumb_gap_baseline.csv
   python sim/design/thumb_gap.py --xml 파일.xml   다른(바꾼) 모델로 계산
 
-계산 방법 (tracking/tip_table.py 와 같은 방식 — 기준값 6 · 39 · 72 mm 재현용):
+계산 방법 (src/fingertip_table.py 와 같은 방식 — 기준값 6 · 39 · 72 mm 재현용):
   - 손가락마다 모터 2개: 모터1 = 굽힘 + 벌림, 모터2 = −굽힘 + 벌림
   - 굽힘 −30~90°(1° 간격) × 벌림 −20~20°(2° 간격) 모든 자세에서 손끝 점(site tip1~4) 위치를 구함
     (닫힌 링크라 모터 각도를 고정하고 나머지 관절을 구속식이 맞을 때까지 풂)
@@ -57,7 +57,7 @@ def load_model_from_string(text, folder):
 
 
 class Kin:
-    """모터 각도 → 나머지 관절을 구속식으로 풀어 손끝 위치 (tracking/tip_table.py 의 _Kin 과 같음)"""
+    """모터 각도 → 나머지 관절을 구속식으로 풀어 손끝 위치 (src/fingertip_table.py 의 _Kin 과 같음)"""
 
     def __init__(self, model, extra_qpos=None):
         import mujoco

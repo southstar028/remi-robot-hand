@@ -7,3 +7,6 @@ src/hand_landmarker.task
 src/fingertip_table.npz
 outputs/
 data/sample/compare_*
+src/tip_table_hybrid.npz
+sim/design/cad/*.step
+sim/design/results/torque*/

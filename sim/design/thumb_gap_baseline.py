@@ -1,7 +1,7 @@
 """원본 모델의 손끝 site 사이 최소 거리 재현 (실물/뷰어 구동 없음).
 
-실행: venv/bin/python sim/design/thumb_gap.py
-닫힌 링크 구속식과 각도 격자는 tracking/tip_table.py의 계산을 재사용한다.
+실행: python sim/design/thumb_gap_baseline.py
+닫힌 링크 구속식과 각도 격자는 src/fingertip_table.py의 계산을 재사용한다.
 """
 import csv
 import sys
@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tracking"))
-from tip_table import ABD, FLEX, NAMES, _Kin
+sys.path.insert(0, str(ROOT / "src"))
+from fingertip_table import ABD, FLEX, NAMES, _Kin
 
 
 def nearest(a, b):

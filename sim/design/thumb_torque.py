@@ -33,7 +33,7 @@ FORCES = (2.0, 5.0)                       # 집는 힘 (N)
 SERVO_G = 9.0                             # SCS0009 1개 무게 (g) — 제조사 값 확인 필요, 같은 크기 소형 서보 수준으로 가정
 # SCS0009 — Feetech 공식 사양서(SCS0009-Specifications.pdf, 2020-11-23 A/0) 5. 전기 특성 (11/27 확인)
 #   4.8 V: 최대(정지) 1.89 kg·cm · 정격 0.65 kg·cm  /  6 V: 2.3 · 0.75 kg·cm
-#   우리 전원 = 5 V 어댑터(실측 4.9 V, hardware/remi_bringup/README.md) → 4.8 V 값 사용 (보수적)
+#   우리 전원 = 5 V 어댑터(실측 4.9 V, hardware/README.md) → 4.8 V 값 사용 (보수적)
 STALL_NM = 1.89 * 9.81 / 100              # 4.8 V 최대 1.89 kg·cm
 RATED_NM = 0.65 * 9.81 / 100              # 4.8 V 정격 0.65 kg·cm
 # 웜기어 효율 η = tan λ / tan(λ + φ), φ = atan μ (리드각 λ, 마찰계수 μ). μ 는 재질·윤활이 안 정해져 범위로 봄 (확인 필요)

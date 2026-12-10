@@ -1,9 +1,9 @@
 """리타게팅 B안 (시험판) — 손끝 위치 맞추기. 가상 REMI 전용 (--robot 없음)
 
 실행 (레포 폴더, 가상환경 켠 상태):
-  python tracking/retarget_hybrid.py         웹캠 + 가상 REMI. 처음 한 번은 손끝 표를 만드느라 10초쯤 걸림
-  python tracking/retarget_hybrid.py --rebuild 손끝 표 다시 만들기 (sim 모델을 바꿨을 때)
-  python tracking/retarget_hybrid.py --sim     위와 같음 (항상 가상 REMI. retarget_a.py 처럼 --sim 을 붙여도 됨)
+  python src/retarget_hybrid.py         웹캠 + 가상 REMI. 처음 한 번은 손끝 표를 만드느라 10초쯤 걸림
+  python src/retarget_hybrid.py --rebuild 손끝 표 다시 만들기 (sim 모델을 바꿨을 때)
+  python src/retarget_hybrid.py --sim     위와 같음 (항상 가상 REMI. retarget_angle.py 처럼 --sim 을 붙여도 됨)
   --cam 1 = 외장 웹캠
 
 키 (창을 클릭한 뒤, 한글 입력이어도 됨):
@@ -13,7 +13,7 @@
     (MediaPipe 는 쫙 편 손가락도 조금 굽은 걸로 봐서, O 없으면 가상 손이 끝까지 안 펴짐)
   M = 가상 손을 A안 ↔ B안 으로 바꿔 보기 (비교용)
   0~9 = 지금 하는 시험 번호 표시 → 기록 파일 'test' 열 (한 번 녹화로 여러 시험)
-  R = 기록 시작/끝 → tracking/logs/retarget_b_*.csv (A·B 결과 + 손 21점 좌표 → 나중에 A/B 비교)
+  R = 기록 시작/끝 → src/logs/hybrid_*.csv (A·B 결과 + 손 21점 좌표 → 나중에 A/B 비교)
   A / D = 화면 돌리기 · Q / ESC = 종료
 
 방식 (A안과 차이):
@@ -41,7 +41,7 @@ import numpy as np
 import mediapipe as mp
 from mediapipe.tasks.python import BaseOptions, vision
 
-import retarget_a as A          # 같은 폴더. 그리기·키 입력·A안 계산을 그대로 씀
+import retarget_angle as A          # 같은 폴더. 그리기·키 입력·A안 계산을 그대로 씀
 
 HERE = Path(__file__).resolve().parent
 TABLE = HERE / "tip_table_hybrid.npz"   # *.npz 는 .gitignore 대상 → 각자 컴퓨터에서 처음 실행 때 만들어짐
@@ -66,7 +66,7 @@ A.HANGUL_KEYS.setdefault("ㅡ", "m")   # 한글 입력일 때 M 자리
 
 # ── 1) 손끝 표: 가상 REMI 로 미리 계산 ──
 def build_table(path=TABLE):
-    from sim_remi import SimRemi
+    from remi_sim import SimRemi
     sim = SimRemi(64)
     m, d = sim.m, sim.d
     root = {f: d.xanchor[m.joint(ROBOT_ROOT[f]).id].copy() for f in B_FINGERS}
@@ -221,7 +221,7 @@ def palm_sign_from_fist(P):
 LENGTH_WEIGHT = 0.3
 
 
-# 떨림 줄이기 (11/12 녹화 retarget_b_1112_143311 다시 넣어 조정)
+# 떨림 줄이기 (11/12 녹화 1112_143311 다시 넣어 조정)
 SOFT_TEMP = 0.0005       # 가장 가까운 칸 하나 대신 비슷한 칸들을 가중 평균 → 2.5°·5° 계단 없앰
                          # (0.004 처럼 크면 주먹 끝이 +82°에서 멈춤. 0.0005 = 떨림 같고 +85° 도달)
 SIDE_PENALTY = 5e-5      # 애매하면 벌림 0 쪽으로 (굽힌 손가락은 벌림이 손끝에 거의 영향 없음) → 벌림 떨림 약 1/4
@@ -393,7 +393,7 @@ def main():
     ap.add_argument("--cam", type=int, default=0)
     ap.add_argument("--rebuild", action="store_true", help="손끝 표 다시 만들기")
     ap.add_argument("--sim", action="store_true",
-                    help="가상 REMI (이 파일은 항상 가상 REMI — retarget_a.py 와 같은 명령으로 실행되게 받기만 함)")
+                    help="가상 REMI (이 파일은 항상 가상 REMI — retarget_angle.py 와 같은 명령으로 실행되게 받기만 함)")
     args = ap.parse_args()
     if not A.MODEL.exists():
         sys.exit(f"모델 파일이 없어요: {A.MODEL} → README의 다운로드 명령 먼저")
@@ -403,7 +403,7 @@ def main():
         pass
 
     table = load_table(args.rebuild)
-    from sim_remi import SimRemi
+    from remi_sim import SimRemi
     sim = SimRemi()
     cap = cv2.VideoCapture(args.cam, cv2.CAP_DSHOW) if sys.platform == "win32" else cv2.VideoCapture(args.cam)
     if not cap.isOpened():
@@ -416,7 +416,7 @@ def main():
     open_corr = {}               # O 누르면 손가락별 (회전, 배율). F 로 부호가 바뀌면 다시 O 필요
     fist_tips, gain = {}, {}     # F 누른 순간 손끝 · O·F 둘 다 있으면 굽힘 각 배율
     use_b = True
-    # A안 비교도 같은 필터로 (retarget_a.py 의 EMA 와는 다름 — 같은 조건 비교용)
+    # A안 비교도 같은 필터로 (retarget_angle.py 의 EMA 와는 다름 — 같은 조건 비교용)
     filt_a = {f: OneEuro(**FILTER) for f in A.JOINTS}
     filt_b = {f: (OneEuro(**FILTER), OneEuro(**FILTER)) for f in B_FINGERS + ["Thumb"]}
     a_cmd = {f: A.ROBOT_OPEN for f in A.JOINTS}
@@ -564,7 +564,7 @@ def main():
                         note = "REC stopped"
                     else:
                         (HERE / "logs").mkdir(exist_ok=True)
-                        path = HERE / "logs" / f"retarget_b_{datetime.now():%m%d_%H%M%S}.csv"
+                        path = HERE / "logs" / f"hybrid_{datetime.now():%m%d_%H%M%S}.csv"
                         log_file = open(path, "w", newline="", encoding="utf-8")
                         log = csv.writer(log_file)
                         head = ["t", "palm_sign", "sim_mode", "test"]

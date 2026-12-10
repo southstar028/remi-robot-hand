@@ -3,7 +3,7 @@
 저장소 루트에서 Python 3.10 이상으로 실행합니다. 추가 패키지는 필요 없습니다.
 
 ```sh
-python sim/design/thumb_torque.py sim/design/thumb_config.json --out sim/design/results/torque
+python sim/design/thumb_torque_compare.py sim/design/thumb_config.json --out sim/design/results/torque
 ```
 
 `sim/design/results/torque/torque.html`을 브라우저에서 열면 각도별 그래프, 비교표, 최대 요구 토크 한 줄 요약이 나옵니다. `sim/design/results/torque/torque.csv`도 생성됩니다. 기본 설정은 예시용 가상 입력입니다.
@@ -30,7 +30,7 @@ angle_deg,axis_torque_Nm
 ```
 
 ```sh
-python sim/design/thumb_torque.py sim/design/thumb_config.json --simulation-csv sim_torque.csv --out sim/design/results/torque_sim
+python sim/design/thumb_torque_compare.py sim/design/thumb_config.json --simulation-csv sim_torque.csv --out sim/design/results/torque_sim
 ```
 
 이 경로는 CSV 토크를 그대로 요구값으로 사용합니다. 같은 각도에 샘플이 여러 개라면 CSV에 남겨 비교할 수 있습니다. 거리·충돌 표만 있는 경우에는 하중 조건과 축 반력 토크가 추가로 필요합니다.
