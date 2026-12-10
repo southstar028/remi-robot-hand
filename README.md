@@ -163,8 +163,8 @@ I proposed the project, led the six-person team and built the software in this r
 | Byeol Nam ([@southstar028](https://github.com/southstar028)) | Team lead and proposer. The software and experiments described in the paragraph above; demonstrations |
 | Seoyeon Lee ([@ysy1213-ysy](https://github.com/ysy1213-ysy)) | Design team. Rotating thumb base: CAD, simulation, motor torque and grasp simulation (`sim/design/`). Named the hand REMI (Retargeting + Mimic) |
 | Seohyun Jung ([@seohyun113](https://github.com/seohyun113)) | Design team. Baseline fingertip gap check and torque comparison tool (`sim/design/`); demonstrations |
-| Juhyeon Jeong | Design team; demonstrations |
-| Dakyoung Jeong | Demonstrations |
+| Juhyeon Jeong ([@juhyeon0527](https://github.com/juhyeon0527)) | Design team; demonstrations |
+| Dakyoung Jeong ([@sudal13](https://github.com/sudal13)) | Demonstrations |
 | Heeun Jung ([@gisele12206](https://github.com/gisele12206)) | Hybrid retargeting prototype (`src/retarget_hybrid.py`, first version Nov 13) |
 
 - **Pinch detection:** the way `teleop.py` decides when the human is pinching (pinch amount, on/off thresholds, 0.25 s blending, One Euro filter) comes from Heeun Jung's hybrid prototype (first version Nov 13; I added its pinch detection to B the same day), which uses joint angles for bending, fingertip positions for spreading, and a pinch that fits the thumb and index fingertips to a target distance.

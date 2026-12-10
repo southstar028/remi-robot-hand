@@ -1,6 +1,6 @@
 # Thumb base redesign (CAD and simulation)
 
-Work by the design team: **Seoyeon Lee** ([@ysy1213-ysy](https://github.com/ysy1213-ysy)), **Juhyeon Jeong** and **Seohyun Jung** ([@seohyun113](https://github.com/seohyun113)). The files in this folder are Seoyeon Lee's, except the two tools by Seohyun Jung listed below. This was done in CAD and simulation only; the real hand was not changed. This README is a summary I (Byeol Nam) wrote from the design team's notes and results; their own notes are in [`notes/`](notes/) (Korean).
+Work by the design team: **Seoyeon Lee** ([@ysy1213-ysy](https://github.com/ysy1213-ysy)), **Juhyeon Jeong** ([@juhyeon0527](https://github.com/juhyeon0527)) and **Seohyun Jung** ([@seohyun113](https://github.com/seohyun113)). The files in this folder are Seoyeon Lee's, except the two tools by Seohyun Jung listed below. This was done in CAD and simulation only; the real hand was not changed. This README is a summary I (Byeol Nam) wrote from the design team's notes and results; their own notes are in [`notes/`](notes/) (Korean).
 
 <img src="results/thumb_sim_cad_view.png" alt="Simulated hand with the new thumb base at 0, -40 and -60 degrees">
 
