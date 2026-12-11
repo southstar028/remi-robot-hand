@@ -54,7 +54,9 @@ Which trials are counted: an evaluator recorded each trial with a Y/N key. 297 t
 
 ## Concept: the same hand in a care room
 
-<img src="media/care_concept.gif" alt="Concept animation: a robot arm with this hand fixed at each bed and chair, handing over a cup, a ball and a pill bottle with a different grip">
+<a href="https://youtu.be/s-n5xEbdyFI"><img src="media/care_concept.gif" alt="Concept animation: a robot arm with this hand fixed at each bed and chair, handing over a cup, a ball and a pill bottle with a different grip"></a>
+
+Full 50-second version with captions: [YouTube](https://youtu.be/s-n5xEbdyFI)
 
 This is a concept animation, not a test. The care-room setup was not built, and nothing here was tried with people. It sketches where the low-cost setup could go: a staff member teaches a grip by showing it to a laptop webcam, and an arm fixed at each bed or chair hands over a cup, a ball or a pill bottle with the grip chosen for that person, holding it near their hand until they take it. The arm is drawn with AgileX PiPER link-length proportions (not affiliated with AgileX Robotics); the project itself used the hand alone, without an arm. The last part shows tasks that would need finer fingertip control (wiping sweat, setting a cup with a straw near the lips, applying lotion), which were not built.
 
