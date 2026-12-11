@@ -32,3 +32,7 @@ The robot hand is the [AmazingHand](https://github.com/pollen-robotics/AmazingHa
 | [pywin32](https://github.com/mhammond/pywin32) | SolidWorks automation scripts `sim/design/sw_*.py` (Windows only) | PSF-2.0 |
 
 The One Euro filter in `src/teleop.py` follows Casiez, Roussel and Vogel, "1€ Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems", CHI 2012.
+
+## Concept animation
+
+`media/care_concept.gif` is a concept animation made for this README. The robot hand is drawn after the AmazingHand design by Pollen Robotics ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); the arm is drawn with AgileX PiPER link-length proportions (not affiliated with AgileX Robotics).

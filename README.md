@@ -54,11 +54,11 @@ Which trials are counted: an evaluator recorded each trial with a Y/N key. 297 t
 
 ## Concept: applying this system to care work
 
-<a href="https://youtu.be/s-n5xEbdyFI"><img src="media/care_concept.gif" alt="Concept animation: a robot arm with this hand fixed at each bed and chair, handing over a cup, a ball and a pill bottle with a different grip"></a>
+<a href="https://youtu.be/XPnBrJGtBZg"><img src="media/care_concept.gif" alt="Concept animation: a robot arm with this hand fixed at each bed and chair, handing over a cup, a ball and a pill bottle, each with a grip tailored to the person"></a>
 
-Full 50-second version with captions: [YouTube](https://youtu.be/s-n5xEbdyFI)
+Full 50-second version with captions: [YouTube](https://youtu.be/XPnBrJGtBZg)
 
-This is a concept animation, not a test. The care-room setup was not built, and nothing here was tried with people. It sketches how the low-cost setup could be used in care work: a staff member teaches a grip by showing it to a laptop webcam, and an arm fixed at each bed or chair hands over a cup, a ball or a pill bottle with the grip chosen for that person, holding it near their hand until they take it. The arm is drawn with AgileX PiPER link-length proportions (not affiliated with AgileX Robotics); the project itself used the hand alone, without an arm. The last part shows tasks that would need finer fingertip control (wiping sweat and combing hair, setting a cup with a straw near the lips, applying lotion), which were not built.
+This is a concept animation, not a test. The care-room setup was not built, and none of it was tested in a care setting, with care staff or with the people they care for. It sketches how the low-cost setup could support care work. Staff would repeatedly demonstrate each grip using a laptop webcam, the way demonstrations were collected for imitation learning in this project, and a policy would be trained on them. An arm fixed at each bed or chair could then hand over a cup, a ball or a pill bottle with a grip tailored to that person and hold it near their hand until they take it. Letting go when the person pulls was not implemented. The arm is drawn with AgileX PiPER link-length proportions (not affiliated with AgileX Robotics); the project itself used the hand alone, without an arm. The last part shows further tasks (wiping sweat and combing hair, setting a cup with a straw near the lips, applying lotion) that were not implemented and would need finer fingertip control, perception, safe contact control and testing with care staff.
 
 ## Retargeting: three ways to map a human hand to a robot hand
 
